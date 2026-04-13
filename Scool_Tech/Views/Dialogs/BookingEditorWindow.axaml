@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Scool_Tech.ViewModels.Dialogs"
+        x:Class="Scool_Tech.Views.Dialogs.BookingEditorWindow"
+        x:DataType="vm:BookingEditorViewModel"
+        Width="560"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Title="{Binding Title}">
+    <Border Background="#F8FAF8" Padding="22">
+        <StackPanel Spacing="12">
+            <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold"/>
+            <TextBox Text="{Binding BookingTitle}" Watermark="Краткое название"/>
+            <TextBox Text="{Binding Purpose}" AcceptsReturn="True" Height="90" TextWrapping="Wrap" Watermark="Цель использования"/>
+            <ComboBox ItemsSource="{Binding Classrooms}" SelectedItem="{Binding SelectedClassroom}" PlaceholderText="Кабинет">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding DisplayName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <DatePicker SelectedDate="{Binding SelectedDate}"/>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <TimePicker SelectedTime="{Binding StartTime}"/>
+                <TimePicker Grid.Column="1" SelectedTime="{Binding EndTime}"/>
+            </Grid>
+            <NumericUpDown Value="{Binding AttendeeCount}" Minimum="1" Maximum="500"/>
+            <TextBox Text="{Binding Status}" Watermark="Статус бронирования"/>
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="#B42318" TextWrapping="Wrap"/>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Content="Сохранить" Command="{Binding SaveCommand}" Background="#214E34" Foreground="White"/>
+                <Button Grid.Column="1" Content="Отмена" Command="{Binding CancelCommand}"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

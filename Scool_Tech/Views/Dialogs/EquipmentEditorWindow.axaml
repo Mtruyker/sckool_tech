@@ -1,0 +1,54 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Scool_Tech.ViewModels.Dialogs"
+        x:Class="Scool_Tech.Views.Dialogs.EquipmentEditorWindow"
+        x:DataType="vm:EquipmentEditorViewModel"
+        Width="620"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Title="{Binding Title}">
+    <Border Background="#F8FAF8" Padding="22">
+        <StackPanel Spacing="12">
+            <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold"/>
+            <TextBox Text="{Binding Name}" Watermark="Название оборудования"/>
+            <TextBox Text="{Binding InventoryNumber}" Watermark="Инвентарный номер"/>
+            <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" PlaceholderText="Категория">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ComboBox ItemsSource="{Binding Statuses}" SelectedItem="{Binding SelectedStatus}" PlaceholderText="Статус">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ComboBox ItemsSource="{Binding Classrooms}" SelectedItem="{Binding SelectedClassroom}" PlaceholderText="Кабинет">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding DisplayName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ComboBox ItemsSource="{Binding Employees}" SelectedItem="{Binding SelectedEmployee}" PlaceholderText="Ответственный сотрудник">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding FullName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <DatePicker SelectedDate="{Binding ReceiptDate}"/>
+            <NumericUpDown Value="{Binding Cost}" Minimum="0" Maximum="1000000" Increment="1000"/>
+            <TextBox Text="{Binding Notes}" AcceptsReturn="True" Height="120" TextWrapping="Wrap" Watermark="Примечание"/>
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="#B42318" TextWrapping="Wrap"/>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Content="Сохранить" Command="{Binding SaveCommand}" Background="#214E34" Foreground="White"/>
+                <Button Grid.Column="1" Content="Отмена" Command="{Binding CancelCommand}"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

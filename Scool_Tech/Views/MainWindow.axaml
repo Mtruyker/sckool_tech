@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Scool_Tech.ViewModels"
+        xmlns:pages="using:Scool_Tech.Views.Pages"
+        x:Class="Scool_Tech.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="1440"
+        Height="900"
+        MinWidth="1180"
+        MinHeight="760"
+        Title="Scool Tech">
+    <Grid RowDefinitions="Auto,*" Background="#EEF2EC">
+        <Border Background="#214E34" Padding="24,18">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel>
+                    <TextBlock Text="Scool Tech" FontSize="28" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="{Binding SchoolName}" FontSize="14" Foreground="#DDE8E0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                    <TextBlock Text="{Binding CurrentUserName}" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                    <TextBlock Text="{Binding CurrentRole}" Foreground="#DDE8E0" HorizontalAlignment="Right"/>
+                    <Button Content="Выйти"
+                            Command="{Binding LogoutCommand}"
+                            Margin="0,8,0,0"
+                            Background="#EFF6F1"
+                            Foreground="#214E34"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Border Padding="24">
+                <TabControl>
+                    <TabItem Header="Кабинеты">
+                        <pages:ClassroomsView DataContext="{Binding ClassroomsViewModel}"/>
+                    </TabItem>
+                    <TabItem Header="Оборудование">
+                        <pages:EquipmentView DataContext="{Binding EquipmentViewModel}"/>
+                    </TabItem>
+                    <TabItem Header="Бронирования">
+                        <pages:BookingsView DataContext="{Binding BookingsViewModel}"/>
+                    </TabItem>
+                    <TabItem Header="Сотрудники" IsVisible="{Binding IsAdmin}">
+                        <pages:EmployeesView DataContext="{Binding EmployeesViewModel}"/>
+                    </TabItem>
+                </TabControl>
+            </Border>
+
+            <Border IsVisible="{Binding IsInitializing}"
+                    Background="#D9E5DDDD"
+                    Margin="24"
+                    CornerRadius="18">
+                <StackPanel HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="14">
+                    <TextBlock Text="Загружаем данные..."
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"/>
+                    <ProgressBar Width="280"
+                                 IsIndeterminate="True"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

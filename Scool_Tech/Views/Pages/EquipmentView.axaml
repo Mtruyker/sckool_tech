@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Scool_Tech.ViewModels.Pages"
+             x:Class="Scool_Tech.Views.Pages.EquipmentView"
+             x:DataType="vm:EquipmentViewModel">
+    <Grid RowDefinitions="Auto,*" RowSpacing="16">
+        <Border Background="White" CornerRadius="18" Padding="18">
+            <Grid ColumnDefinitions="2*,1.2*,1.2*,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12">
+                <TextBox Text="{Binding SearchText, Mode=TwoWay}" Watermark="Поиск по названию, категории или инвентарному номеру"/>
+                <ComboBox Grid.Column="1" ItemsSource="{Binding Classrooms}" SelectedItem="{Binding SelectedClassroom}" PlaceholderText="Кабинет">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DisplayName}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <ComboBox Grid.Column="2" ItemsSource="{Binding Statuses}" SelectedItem="{Binding SelectedStatus}" PlaceholderText="Статус">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Button Grid.Column="3" Content="Найти" Command="{Binding RefreshCommand}"/>
+                <Button Grid.Column="4" Content="Сброс" Command="{Binding ClearFiltersCommand}"/>
+                <Button Grid.Column="5" Content="Добавить" Command="{Binding AddCommand}" IsVisible="{Binding IsAdmin}"/>
+                <Button Grid.Column="6" Content="Изменить" Command="{Binding EditCommand}" IsVisible="{Binding IsAdmin}"/>
+                <Button Grid.Column="7" Content="Удалить" Command="{Binding DeleteCommand}" IsVisible="{Binding IsAdmin}"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="18" Padding="16">
+            <DataGrid ItemsSource="{Binding Items}"
+                      SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Инв. номер" Binding="{Binding InventoryNumber}" Width="130"/>
+                    <DataGridTextColumn Header="Категория" Binding="{Binding Category.Name}" Width="180"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status.Name}" Width="160"/>
+                    <DataGridTextColumn Header="Кабинет" Binding="{Binding Classroom.DisplayName}" Width="150"/>
+                    <DataGridTextColumn Header="Ответственный" Binding="{Binding ResponsibleEmployee.FullName}" Width="200"/>
+                    <DataGridTextColumn Header="Дата поступления" Binding="{Binding ReceiptDate}" Width="140"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

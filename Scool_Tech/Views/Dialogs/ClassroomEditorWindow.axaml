@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Scool_Tech.ViewModels.Dialogs"
+        x:Class="Scool_Tech.Views.Dialogs.ClassroomEditorWindow"
+        x:DataType="vm:ClassroomEditorViewModel"
+        Width="540"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Title="{Binding Title}">
+    <Border Background="#F8FAF8" Padding="22">
+        <StackPanel Spacing="12">
+            <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold"/>
+            <TextBox Text="{Binding RoomNumber}" Watermark="Номер кабинета"/>
+            <TextBox Text="{Binding Name}" Watermark="Название кабинета"/>
+            <TextBox Text="{Binding RoomType}" Watermark="Тип кабинета"/>
+            <NumericUpDown Value="{Binding Capacity}" Minimum="1" Maximum="300"/>
+            <ComboBox ItemsSource="{Binding Employees}" SelectedItem="{Binding SelectedEmployee}" PlaceholderText="Ответственный сотрудник">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding FullName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <CheckBox Content="Кабинет доступен для бронирования" IsChecked="{Binding IsAvailable}"/>
+            <TextBox Text="{Binding Notes}" AcceptsReturn="True" Height="120" TextWrapping="Wrap" Watermark="Примечание"/>
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="#B42318" TextWrapping="Wrap"/>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Content="Сохранить" Command="{Binding SaveCommand}" Background="#214E34" Foreground="White"/>
+                <Button Grid.Column="1" Content="Отмена" Command="{Binding CancelCommand}"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Scool_Tech.ViewModels"
+        x:Class="Scool_Tech.Views.LoginWindow"
+        x:DataType="vm:LoginWindowViewModel"
+        Width="460"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Title="Вход в систему">
+    <Border Background="#F3F7F4" Padding="32">
+        <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="14">
+            <StackPanel>
+                <TextBlock Text="Scool Tech" FontSize="28" FontWeight="Bold" Foreground="#214E34"/>
+                <TextBlock Text="Учет и планирование использования учебных кабинетов школы"
+                           TextWrapping="Wrap"
+                           FontSize="14"
+                           Foreground="#53645B"
+                           Margin="0,8,0,0"/>
+            </StackPanel>
+
+            <Border Grid.Row="1" Background="#FFFFFF" CornerRadius="18" Padding="22">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Авторизация" FontSize="22" FontWeight="SemiBold"/>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Логин"/>
+                        <TextBox Text="{Binding Username, Mode=TwoWay}" Watermark="Введите логин"/>
+                    </StackPanel>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Пароль"/>
+                        <TextBox Text="{Binding Password, Mode=TwoWay}" PasswordChar="*" Watermark="Введите пароль"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="#B42318" TextWrapping="Wrap"/>
+                    <Button Content="Войти"
+                            Height="42"
+                            Background="#214E34"
+                            Foreground="White"
+                            Command="{Binding LoginCommand}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2" Background="#E8F2EA" CornerRadius="16" Padding="16">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Тестовые учетные записи" FontWeight="SemiBold"/>
+                    <TextBlock Text="Администратор: admin / Admin123!"/>
+                    <TextBlock Text="Сотрудник: teacher / School123!"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

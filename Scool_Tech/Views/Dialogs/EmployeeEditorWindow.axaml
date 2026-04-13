@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Scool_Tech.ViewModels.Dialogs"
+        x:Class="Scool_Tech.Views.Dialogs.EmployeeEditorWindow"
+        x:DataType="vm:EmployeeEditorViewModel"
+        Width="520"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Title="{Binding Title}">
+    <Border Background="#F8FAF8" Padding="22">
+        <StackPanel Spacing="12">
+            <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold"/>
+            <TextBox Text="{Binding LastName}" Watermark="Фамилия"/>
+            <TextBox Text="{Binding FirstName}" Watermark="Имя"/>
+            <TextBox Text="{Binding MiddleName}" Watermark="Отчество"/>
+            <TextBox Text="{Binding Position}" Watermark="Должность"/>
+            <TextBox Text="{Binding Phone}" Watermark="Телефон"/>
+            <TextBox Text="{Binding Email}" Watermark="Email"/>
+            <CheckBox Content="Сотрудник активен" IsChecked="{Binding IsActive}"/>
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="#B42318" TextWrapping="Wrap"/>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Content="Сохранить" Command="{Binding SaveCommand}" Background="#214E34" Foreground="White"/>
+                <Button Grid.Column="1" Content="Отмена" Command="{Binding CancelCommand}"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Scool_Tech.ViewModels.Pages"
+             x:Class="Scool_Tech.Views.Pages.ClassroomsView"
+             x:DataType="vm:ClassroomsViewModel">
+    <Grid RowDefinitions="Auto,*" RowSpacing="16">
+        <Border Background="White" CornerRadius="18" Padding="18">
+            <Grid ColumnDefinitions="2*,1.2*,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12">
+                <TextBox Text="{Binding SearchText, Mode=TwoWay}" Watermark="Поиск по номеру или названию"/>
+                <ComboBox Grid.Column="1"
+                          ItemsSource="{Binding RoomTypes}"
+                          SelectedItem="{Binding SelectedRoomType, Mode=TwoWay}"
+                          PlaceholderText="Тип кабинета"/>
+                <Button Grid.Column="2" Content="Найти" Command="{Binding RefreshCommand}"/>
+                <Button Grid.Column="3" Content="Сброс" Command="{Binding ClearFiltersCommand}"/>
+                <Button Grid.Column="4" Content="Добавить" Command="{Binding AddCommand}" IsVisible="{Binding IsAdmin}"/>
+                <Button Grid.Column="5" Content="Изменить" Command="{Binding EditCommand}" IsVisible="{Binding IsAdmin}"/>
+                <Button Grid.Column="6" Content="Удалить" Command="{Binding DeleteCommand}" IsVisible="{Binding IsAdmin}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="2.2*,1*" ColumnSpacing="16">
+            <Border Background="White" CornerRadius="18" Padding="16">
+                <DataGrid ItemsSource="{Binding Items}"
+                          SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Номер" Binding="{Binding RoomNumber}" Width="90"/>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="Тип" Binding="{Binding RoomType}" Width="180"/>
+                        <DataGridTextColumn Header="Вместимость" Binding="{Binding Capacity}" Width="110"/>
+                        <DataGridTextColumn Header="Ответственный" Binding="{Binding ResponsibleEmployee.FullName}" Width="220"/>
+                        <DataGridCheckBoxColumn Header="Доступен" Binding="{Binding IsAvailable}" Width="95"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <Border Grid.Column="1" Background="White" CornerRadius="18" Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Карточка кабинета" FontSize="22" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding SelectedItem.DisplayName}"/>
+                    <TextBlock Text="{Binding SelectedItem.RoomType, StringFormat='Тип: {0}'}"/>
+                    <TextBlock Text="{Binding SelectedItem.Capacity, StringFormat='Вместимость: {0}'}"/>
+                    <TextBlock Text="{Binding SelectedItem.ResponsibleEmployee.FullName, StringFormat='Ответственный: {0}'}" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding SelectedItem.Notes, StringFormat='Примечание: {0}'}" TextWrapping="Wrap"/>
+                    <Button Content="Просмотреть занятость" Command="{Binding ViewScheduleCommand}" Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
